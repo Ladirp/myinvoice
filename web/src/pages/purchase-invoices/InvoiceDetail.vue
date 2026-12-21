@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import LinkedDocumentsPanel from '@/components/documents/LinkedDocumentsPanel.vue'
 import PdfDropzone from '@/components/purchase/PdfDropzone.vue'
+import PurchaseStockPanel from '@/components/purchase/PurchaseStockPanel.vue'
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -713,6 +714,9 @@ const purchaseActions = computed<ActionItem[]>(() => {
         </tbody>
       </table>
     </div>
+
+    <!-- ═══ Díly do zásoby ═══ -->
+    <PurchaseStockPanel :purchase-invoice-id="invoice.id" />
 
     <!-- ═══ Totals + VAT breakdown ═══ -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -34,6 +34,8 @@ const routes: RouteRecordRaw[] = [
       { path: 'documents/:id(\\d+)',    name: 'document-detail',  component: () => import('@/pages/documents/DocumentDetail.vue') },
       // Kniha jízd (logbook) — auta, jízdy, tankování
       { path: 'logbook',                name: 'logbook',          component: () => import('@/pages/logbook/LogbookPage.vue') },
+      // Evidence dílů v zásobě (nákup z přijatých faktur, použití, zbývá)
+      { path: 'stock',                  name: 'stock',            component: () => import('@/pages/stock/StockPage.vue') },
       { path: 'stats',                  name: 'stats',           component: () => import('@/pages/Stats.vue') },
       { path: 'purchase-stats',         name: 'purchase-stats',  component: () => import('@/pages/PurchaseStats.vue') },
       // Sjednocená stránka „Bankovní účty" (Finance): výpisy + měny/účty + stavy + avíza.

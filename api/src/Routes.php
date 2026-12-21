@@ -753,6 +753,18 @@ final class Routes
         $app->get   ('/api/documents/{id:[0-9]+}/preview',    [DocumentFileAction::class, 'preview']);
         $app->get   ('/api/documents/{id:[0-9]+}/thumb',      [DocumentFileAction::class, 'thumb']);
 
+        // Evidence dílů v zásobě (stock) — nákup z přijatých faktur, použití, zbývá
+        $app->get   ('/api/stock',                                   [\MyInvoice\Action\Stock\StockAction::class, 'list']);
+        $app->get   ('/api/stock/export',                            [\MyInvoice\Action\Stock\StockAction::class, 'export']);
+        $app->post  ('/api/stock',                                   [\MyInvoice\Action\Stock\StockAction::class, 'create']);
+        $app->get   ('/api/stock/purchase-invoices/{id:[0-9]+}',     [\MyInvoice\Action\Stock\StockAction::class, 'purchaseInvoiceLines']);
+        $app->post  ('/api/stock/purchase-invoices/{id:[0-9]+}',     [\MyInvoice\Action\Stock\StockAction::class, 'stockFromPurchaseInvoice']);
+        $app->get   ('/api/stock/{id:[0-9]+}',                       [\MyInvoice\Action\Stock\StockAction::class, 'get']);
+        $app->put   ('/api/stock/{id:[0-9]+}',                       [\MyInvoice\Action\Stock\StockAction::class, 'update']);
+        $app->delete('/api/stock/{id:[0-9]+}',                       [\MyInvoice\Action\Stock\StockAction::class, 'delete']);
+        $app->post  ('/api/stock/{id:[0-9]+}/issues',                [\MyInvoice\Action\Stock\StockAction::class, 'addIssue']);
+        $app->delete('/api/stock/{id:[0-9]+}/issues/{issueId:[0-9]+}', [\MyInvoice\Action\Stock\StockAction::class, 'deleteIssue']);
+
         // Kniha jízd (logbook) — auta, jízdy, tankování, kategorie cest
         $app->get   ('/api/logbook/cars',                 [\MyInvoice\Action\Logbook\CarsAction::class, 'list']);
         $app->post  ('/api/logbook/cars',                 [\MyInvoice\Action\Logbook\CarsAction::class, 'create']);
