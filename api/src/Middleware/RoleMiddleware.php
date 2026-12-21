@@ -97,6 +97,8 @@ final class RoleMiddleware implements MiddlewareInterface
         '* #^/api/document-folders(/|$)#',
         // Kniha jízd — účetní smí plnou CRUD (auta, jízdy, tankování, kategorie, import, sken faktur)
         '* #^/api/logbook(/|$)#',
+        // Evidence dílů v zásobě — účetní smí plnou CRUD (naskladnění, použití)
+        '* #^/api/stock(/|$)#',
         // Codebooks read-only přes API (admin endpointy mají zvláštní cestu /api/admin/codebooks)
         'GET #^/api/codebooks(/|$)#',
         'GET #^/api/price-list-items(/|$)#',
@@ -155,6 +157,7 @@ final class RoleMiddleware implements MiddlewareInterface
         'GET #^/api/documents(/|$)#',
         'GET #^/api/document-folders(/|$)#',
         'GET #^/api/logbook(/|$)#',
+        'GET #^/api/stock(/|$)#',
         'GET #^/api/suppliers(/|$)#',
         'GET #^/api/search$#',
         // Dashboardy / CRM / reporty / daňový optimalizátor (čtení)

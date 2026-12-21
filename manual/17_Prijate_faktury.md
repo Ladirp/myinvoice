@@ -352,3 +352,45 @@ Akce s přijatými fakturami jsou logované v aktivním logu (Systém → Log):
 Všechny operace jsou dostupné i přes REST API (`/api/v1/purchase-invoices/*`) —
 viz [Swagger UI](/api/docs) nebo [Redoc](/api/reference). PAT token musí mít scope
 `read_write` pro mutace.
+
+## 17.8 Zásoba dílů
+
+**Zásoba dílů** (menu **Nákup → Zásoba dílů**) je jednoduchá množstevní evidence
+nakoupeného materiálu a náhradních dílů: co jsi koupil, co jsi použil a co zbývá.
+Neřeší oceňování skladu (FIFO, průměr) ani účetnictví a DPH — náklad zůstává
+na přijaté faktuře jako dosud.
+
+### Naskladnění z přijaté faktury
+
+Na detailu přijaté faktury je pod položkami box **Díly do zásoby**:
+
+1. Klikni na **Naskladnit položky**.
+2. Zaškrtni jen díly, které ti zůstaly do zásoby. Položky, které jsi rovnou
+   použil na opravu, nech nezaškrtnuté — do zásoby se nepřidají.
+3. U zaškrtnuté položky můžeš upravit název, doplnit kód dílu a snížit množství
+   (např. z 5 kusů jdou do zásoby jen 3).
+4. **Naskladnit položky** uloží díly do zásoby s vazbou na fakturu.
+
+Stejnou položku faktury nelze naskladnit víckrát, než je její množství na faktuře.
+
+### Ruční díl
+
+Tlačítko **Nový díl** na stránce Zásoba dílů založí díl bez faktury (např.
+počáteční stav zásoby).
+
+### Použití dílu
+
+U dílu klikni na **Použít**, zadej množství, datum, volitelně zákazníka
+a poznámku (kotel, adresa, číslo zakázky). Zbývající množství se sníží; víc,
+než zbývá, použít nejde.
+
+**Historie** ukazuje nákup a všechna použití. Omylem zapsané použití zrušíš
+tlačítkem **Zrušit** — množství se vrátí do zásoby. Díl s evidovaným použitím
+nelze smazat, dokud jeho použití nezrušíš.
+
+### Přehled a export
+
+Ve výchozím stavu stránka ukazuje jen díly, které ještě zbývají; odškrtnutím
+**Jen díly, které zbývají** uvidíš i spotřebované. Hledat lze podle názvu,
+kódu, poznámky, čísla faktury i dodavatele. **Export CSV** stáhne aktuální
+výběr pro Excel.
